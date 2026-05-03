@@ -1,0 +1,12 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+app:
+  api-key: ${APP_API_KEY:dev-api-key-change-me}
+  upstox:
+    redirect-uri: ${UPSTOX_REDIRECT_URI:http://localhost:8080/oauth/upstox/callback}
+  bot:
+    # We keep the bot scheduler disabled in dev to avoid unwanted automated trades
+    scheduler-enabled: false

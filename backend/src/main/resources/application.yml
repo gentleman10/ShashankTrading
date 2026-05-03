@@ -1,6 +1,11 @@
 spring:
   application:
     name: shashank-trading-api
+
+jasypt:
+  encryptor:
+    password: shashank-trading-secret-key-2026
+
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:shashank_trading}
     username: ${DB_USER:trading}
