@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: shashank-trading-api
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:shashank_trading}
+    username: ${DB_USER:trading}
+    password: ${DB_PASSWORD:trading}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  api-key: ${APP_API_KEY:dev-api-key-change-me}
+  broker:
+    default-vendor: UPSTOX
+  security:
+    token-secret: ${BROKER_TOKEN_SECRET:change-me-to-a-long-random-secret-at-least-32-chars}
+  upstox:
+    client-id: ${UPSTOX_CLIENT_ID:}
+    client-secret: ${UPSTOX_CLIENT_SECRET:}
+    redirect-uri: ${UPSTOX_REDIRECT_URI:http://localhost:8080/oauth/upstox/callback}
+    auth-base-url: https://api.upstox.com
+    api-base-url: https://api.upstox.com
+    order-base-url: https://api-hft.upstox.com
+    instruments-csv-url: ${UPSTOX_INSTRUMENTS_CSV_URL:https://assets.upstox.com/market-quote/instruments/exchange/complete.csv.gz}
+  bot:
+    scheduler-enabled: false
+    cron: "0 */15 9-15 * * MON-FRI"
+    timezone: Asia/Kolkata
+    market-open-hour: 9
+    market-open-minute: 15
+    market-close-hour: 15
+    market-close-minute: 30
+    watch-instrument-keys: ${BOT_WATCH_INSTRUMENT_KEYS:}
+    min-volume-ratio: 1.2
+    momentum-threshold-percent: 0.15
+    default-proposal-quantity: 1
