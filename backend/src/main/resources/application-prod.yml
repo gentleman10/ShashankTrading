@@ -1,0 +1,14 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+app:
+  api-key: ${APP_API_KEY:prod-api-key-change-me}
+  upstox:
+    client-id: ENC(wXh3d2NH0XG33yBn7n44+EmPlOicEMMze6ObViBTmBarC0qQNdgks+LXkkhtlaTKyLY31Qf3s67+kYUu2sRyBQhmTBLuDg74gtrOeQQdICQ=)
+    client-secret: ENC(bYWyS3bOV3rC8yQMhKND0xjmu0SfmdCDo8N233VrLuhlVVhFopst4lk21HyARnmS)
+    redirect-uri: ${UPSTOX_REDIRECT_URI:https://www.yourdomain.com/oauth/upstox/callback}
+  bot:
+    # Enable the trading bot in production!
+    scheduler-enabled: true
